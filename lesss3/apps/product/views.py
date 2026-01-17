@@ -22,7 +22,7 @@ class ProductListAPIView(ListAPIView):
         return (
             Prouct.objects.filter(is_active=True).select_related("category")
             .prefetch_related(Prefetch("images", queryset=images_qs,
-            to_attr='prefetched_iamges'))
+            to_attr='prefetched_images'))
         )
     
     def list(self, request, *args, **kwargs):
@@ -56,7 +56,7 @@ class ProductDetailAPIView(RetrieveAPIView):
         )
 
     def retrieve(self, request, *args, **kwargs):
-        key = build_cache_key("prodcust:detail", request)
+        key = build_cache_key("product:detail", request)
         cached = cache.get(key) 
         if cached is not None:
             return Response(cached)
@@ -90,7 +90,7 @@ class ProductDeleteAPIView(DestroyAPIView):
         cache.clear()
 
         return Response(
-            {"detail" : "Product deleted successufully"}, 
+            {"detail" : "Product deleted successfully"}, 
             status=204
         )
 
@@ -105,6 +105,6 @@ class ProductImageDeleteAPIView(DestroyAPIView):
         cache.clear()
 
         return Response(
-            {"detail" : "Product image deleted successufully"},
+            {"detail" : "Product image deleted successfully"},
             status=204
         )

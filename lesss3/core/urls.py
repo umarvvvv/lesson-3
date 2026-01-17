@@ -1,9 +1,11 @@
 from django.contrib import admin
-from django.urls import path, include 
+from django.urls import path, include
+from django.views.generic import RedirectView
 from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
+    path('', RedirectView.as_view(url='api/v1/product/', permanent=False)),
     path('admin/', admin.site.urls),
     path("api/v1/category/", include("apps.settings.urls")),
     path("api/v1/product/", include("apps.product.urls")),
